@@ -19,8 +19,13 @@ function Catalog() {
     <section>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight">Products</h1>
+        <form action="/api/logout" method="post" className="order-1">
+          <button type="submit" className="cursor-pointer rounded-lg bg-rose-700 px-4 py-2 font-semibold text-white hover:bg-rose-800">
+            Logout
+          </button>
+        </form>
         <input type="search" aria-label="Search products" placeholder="Search products..."
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2"
+          className="order-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-2 sm:order-none sm:ml-auto sm:w-auto"
           value={query} onChange={event => setQuery(event.target.value)} />
       </div>
       {!results.length && <p>No matching products. Try a different search.</p>}
