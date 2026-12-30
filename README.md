@@ -2,11 +2,12 @@
 
 ## Local setup
 
-Use Node.js 24 and npm. From the repository root, run:
+Use Node.js 24 and npm. Open a terminal in the folder containing `package.json`. The catalog uses static data, so no database is required.
 
-1. Install dependencies with `npm install --legacy-peer-deps`. This resolves the existing ESLint peer conflict and updates the lockfile for Redux Toolkit and React Redux.
-2. Copy the blank `.env` file to `.env.local` if the latter does not exist. Set `ADMIN_EMAIL` to `admin@test.com` and `ADMIN_PASSWORD` to `admin123` for the assessment only.
-3. Generate a signing secret with the command below. Paste its output after `SESSION_SECRET=` in `.env.local`. Keep this file private.
+1. Run `npm ci --legacy-peer-deps` to install the locked dependencies.
+2. If `.env.local` does not exist, copy the included `.env` template with `Copy-Item .env .env.local` in PowerShell or `cp .env .env.local` on macOS and Linux.
+3. In `.env.local`, set `ADMIN_EMAIL=admin@test.com` and `ADMIN_PASSWORD=admin123` for the assessment.
+4. Generate a signing secret with the command below. Paste its output after `SESSION_SECRET=` in `.env.local`. Keep the tracked `.env` template blank and never commit `.env.local`.
 
 ```sh
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
@@ -14,7 +15,12 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ## Run
 
-Run `npm run dev` and open http://localhost:3000/login. Sign in with the configured credentials. Product photos load from Unsplash. For a production build run `npm run build` followed by `npm start`. Use HTTPS in production and replace the demo credentials.
+1. Start the development server with `npm run dev`. Restart it after changing environment variables.
+2. Open [the login page](http://localhost:3000/login) and sign in with the credentials configured above.
+3. Search the catalog, add products and adjust quantities. Product photos load from Unsplash.
+4. Select **Logout** to clear the session cookie and return to the login page.
+
+For a production build, run `npm run build` followed by `npm start`. Use HTTPS in production and replace the demo credentials.
 
 ## Implementation
 
